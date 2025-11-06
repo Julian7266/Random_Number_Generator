@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Number Generator</title>
+  <style>
+    .number-box{
+	  width: 50px;
+	  text-align: center;
+	  margin: px;
+	  font-size: 18px;
+	}
+  </style>
+</head>
+<body>
+  <h2>Random Number Generator (1-100)</h2>
+
+  <button onclick="generateNumbers()">Generate Numbers</button>
+  <br><br>
+
+  <input type="text" id="num1" class="number-box" readonly>
+  <input type="text" id="num2" class="number-box" readonly>
+  <input type="text" id="num3" class="number-box" readonly>
+  <input type="text" id="num4" class="number-box" readonly>
+  <input type="text" id="num5" class="number-box" readonly>
+  <input type="text" id="num6" class="number-box" readonly>
+
+  <script>
+    function getRandomNumber() {
+      return Math.floor(Math.random()*100)+1;
+    }
+
+    function generateNumbers() {
+      let numbers = [];
+  
+      while (numbers.length < 6){
+        let num = getRandomNumber();
+	    if (!numbers.includes(num)){
+	      numbers.push(num);
+	    }
+    }
+   
+    numbers.sort((a, b) => a - b);
+   
+    for (let i = 0; i < 6; i++) {
+      document.getElementById("num" + (i + 1)).value = numbers[i];
+	}
+  }
+ </script>
+</body>
+</html>
+    
+  
+	
+	
+
